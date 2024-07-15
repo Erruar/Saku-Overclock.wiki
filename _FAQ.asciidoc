@@ -1,0 +1,210 @@
+:toc: macro
+:toc-title:
+
+toc::[]
+
+# Common Questions
+
+## Is Ryzen Desktop supported?
+This is a rather strange question, since you already have all the options in the BIOS of your motherboard, and the value limits set in the Saku Overclock are not very suitable for computers, but yes! The program does support some processors for computers, or rather from the line: 
+
+* Summit Ridge
+* Pinnacle Ridge
+
+_Supported functions on Overclock page for Summit Ridge and Pinnacle Ridge:
+  enable-feature,
+  disable-feature,
+  stapm-limit (Not an actual STAPM, just overall power limit),
+  vrm-current,
+  vrmmax-current,
+  tctl-temp,
+  pbo-scalar,
+  oc-clk,
+  oc-volt,
+  enable-oc,
+  disable-oc,
+  PStates Editor,
+  SMU Commands,
+  SMU Features,
+  Saku PowerMon Pro_
+
+* Matisse
+* Vermeer
+ 
+_Supported functions on Overclock page for Matisse and Vermeer
+ enable-feature,
+ disable-feature,
+ stapm-limit (Not an actual STAPM, just overall power limit),
+ vrm-current,
+ vrmmax-current,
+ tctl-temp,
+ pbo-scalar,
+ oc-clk,
+ oc-volt,
+ set-coall,
+ set-coper,
+ enable-oc,
+ disable-oc,
+ PStates Editor,
+ SMU Commands,
+ SMU Features,
+ Saku PowerMon Pro_
+
+* Raphael
+
+_Supported functions on Overclock page for Raphael
+  enable-feature,
+  disable-feature,
+  stapm-limit,
+  vrm-current,
+  vrmmax-current,
+  tctl-temp,
+  pbo-scalar,
+  oc-clk,
+  oc-volt,
+  set-coall,
+  set-cogfx,
+  set-coper,
+  enable-oc,
+  disable-oc,
+  PStates Editor,
+  SMU Commands,
+  SMU Features,
+  Saku PowerMon Pro_
+
+To get more features use your BIOS or Ryzen Master. If both do not work for you, have a look on https://github.com/irusanov/ZenStates[ZenStates] or https://github.com/irusanov/ZenStates-Linux[ZenStates-Linux] they are focused on Desktop support.
+
+## Adding functions
+If you want to help in adding more functions to Saku Overclock©, go to https://github.com/Erruar/Saku-Overclock/issues/new[Issues] and create one with desired function or go to our https://discord.gg/WzgsFvgTuh[Discord server]
+
+## Help with development
+If you want to help me with developing app faster https://www.donationalerts.com/r/RubyTrack[Donation Alerts] _minimum donation 0.15$ and I'll so happy! It's easy, just click donate!_ 
+
+## Contributing
+If you want to contribute the project, Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**. If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
+Don't forget to give the project a star✨, anyway! Thanks!
+
+image::https://github.com/user-attachments/assets/9367767d-43ed-4e95-9caf-d41075911c7a[Make this button Starred!]
+
+
+## Undervolting Support?
+You can control the voltage with **Curve Optimizer** options on **Overclocking page**. 
+
+image::https://github.com/user-attachments/assets/4480ab18-382a-49c8-9e6c-305e19ac36fd[Curve Optimizer Sections]
+
+Note:
+
+• All cores curve optimizer settings: Allows users to adjust voltage/frequency curve of the CPU or iGPU with custom coefficient from user, even with system starts (if my app in autostart). Those settings gave you maximum control of your CPU voltage.
+
+• Per core curve optimizer settings: Allows users to adjust voltage/frequency curve of each CPU core with custom coefficient from user, even with system starts (if my app in autostart). Those settings gave you maximum control of your CPU voltage. This setting is above than "All cores curve optimizer" and "iGPU curve optimizer" settings. You have 3 different modes: Disabled - this section and all those settings are disabled (same if checkbox near this mode selector is unchecked), Saku Laptops - method for almost all Ryzen Laptops, Saku Desktop - method for almost all Ryzen Desktop CPUs *not all Desktop CPUs my app supports, Irusanov method - method for almost all CPUs most universal if others are not work properly. After changing those settings please **CHECK** stability and voltages! There are safe limits but also check! 
+
+• Only for safe purposes: My app **isn't reapplying iGPU curve and Irusanov method** for **Per core curve optimizer settings**
+
+• 100% Voltage changing?: Of course we cannot create 100% voltage changing algorhytm for any laptops, but this method should work.
+
+## Does it keep the values after restart?
+You can add app in autostart with Windows, set close app to tray when it opening, set autoapply when opening, check for updates and I recommend to enable - **Reapply latest setting every**. Enable it and set to 3-7. This value is enough. And enable **Reapply only safe parameters** **Note:** _ROG Ally have issues with Power limits because this device has own app for tuning Powers, don't enable this option if you are using ROG Ally (any revision)._ 
+
+image::https://github.com/user-attachments/assets/3b55963f-e137-42ee-8283-390cbb9f4e7f[Application Behavior]
+
+
+If you haven't set **Startup & Tray** or **Startup with OS** option in **Startup options** and **Autoapply latest settings when opening** on the **Settings page** - No, during boot factory settings gets applied.
+You can chose preferred startup options:
+
+• No startup options: The application does not run with the system and does not hide from the user in the system tray when launched.
+
+• Hide to tray: When the application is launched from the user, it will immediately hide in the tray, without distracting you from your work.
+
+• Startup with OS: The application will run with the system, but will not hide in the tray.
+
+• Startup & Tray: The application will launch with the system and immediately hide in the tray, without distracting you from your work
+
+image::https://github.com/user-attachments/assets/151a0415-1d13-422f-ba73-2fb7c2384e59[Startup options]
+
+
+## Why do I lose my values even without restart?
+It's hard to say why this happens, most likely the BIOS reinitializes the SMU, so all the set values are reset, but you can still use autostart and **Reapply latest setting every**!
+It is worth noting that on most devices there is an automatic restoration of the parameters set by the manufacturer, this is NORMAL, which is why there is a setting **Reapply latest setting every**.
+
+image::https://github.com/user-attachments/assets/aebeb39b-4ac3-4fea-8189-13d4f530bba8[Reapply latest setting every option]
+
+
+Go to **Information page** from time to time to check if your limits are still in place.
+
+image::https://github.com/user-attachments/assets/a7a7524c-3bd4-4d91-ac01-2e5d493a9be7[Information page]
+
+
+## Temperature or Power limit does not work
+Two different Problems may arise:
+
+- You hit other limits
+- You have not received a notification that the parameters have been applied
+
+CPU Power management is the result of more than 10 parameters, any of them does affect your CPU clock, not only the ones you try to adjust. To analyze what is happening on your system you need to check the Power Metrics Table (PMTable). You can check it in **Saku PowerMon Pro**. To get most usual information - go to **Information page**
+
+image::https://github.com/user-attachments/assets/bebd7c31-f3aa-4a0d-b2ac-4999120e4ae3[Saku PowerMon Pro]
+
+*Other Limits*
+
+If your custom limit value is reported in PMTable, but it shows that the actual value is below your custom limit definition
+
+- you maybe hitting other limits reported by PMTable, run a benchmark and check values on **Information page** during peak load to check which limit is holding you back
+- or you are hitting hidden limits which are not reported by PMTable
+- Maybe ACPI/BIOS is pulling the limit. Probably ACPI edit or other hacks can disable this limit. But we don't cover these types of hacks here.
+
+## It seems that the parameters were applied success but nothing happens
+
+You get successful messages even if the value was not changed or if the value was capped during adjustment 
+Check if your limit got applied by inspect the **Information page** or Laptop behavior.
+
+
+
+## Would it be possible to add fan control functionality?
+Use **Cooler page** and your config for Notebook Fan Controller and for your laptop! Without config file - **this page is useless for you!** Try to select closest to your laptop model config or click on Suggest button or go to Advanced Cooler Tweaking page to create your own config _you can copy from example._ 
+
+## Would it be possible to reset values without restart?
+No because we don't know if something did already change the limits. 
+It is not possible to read the real default values. Default values get set during boot process via BIOS. But anything can overwrite these values like for example when you change to battery power some values already get overwritten.
+
+It is only possible to read the actual limits from PMTable. But we will not implement any kind of automatic reset functionality because:
+- PMTable does not have values for all adjustment options
+- a reset function raises wrong expectations by the user. There is always a risk that some option does not work on all possible platforms, so reset will always be incomplete, 
+- PMTable does exist in multiple versions, readout errors could lead into wrong resets. Or more clearly setting random values totally uncontrolled by the user which could harm your system even more.
+
+It is more easy to just restart your system to apply default values. 
+
+## How to fix the boost delay issue?
+This is a battery only topic. You may have heard about that AMD Notebooks are running slow in the first 10s. That's true for at least Zen+ and Zen2.
+You can use the **Max performance** option in **Preferred mode** (**Advanced CPU parameters** section in **Overclock page**) to load the AC-Power Profile. On most devices this will only change the boost delay.
+
+image::https://github.com/user-attachments/assets/5bc3c22e-03ef-4947-9635-fe30634e4415[Max performance setting]
+
+AMD did introduce it because at the start of any workload CPU doesn't know if you do some heavy number crunching or if it is just refresh of all your communication apps. To avoid unnecessary boosts, the most efficient way is to limit the CPU clock between 1500Mhz and 3000Mhz. AMD choose 2400Mhz for Zen+ and 2500Mhz for Zen2.
+
+## Can I use **Max performance** option while on AC Cable (Power supply)?
+**Max performance** option is basically the AC cable power profile, it would not make sense to set this option for usage while on AC power source. Your Laptop does already set it automatically.
+On all tested laptops, **Energy efficiency** and **Max performance** bits are never set both at the same time during power state change. The behavior lets us believe that **Max performance** and **Energy efficiency** options does counter each other.
+
+## Does **Energy efficiency** option improve battery runtime?
+No, it doesn't because your laptop does set this option automatically each time you unplug the power cord. So technical it does, but you don't need to set it because it gets set **automatically**.
+
+But if you are running on cable, you might want to use it. It is possible to enable this battery tuning mode while connected to AC power source. It does cut your idle power consumption in half. So on things like youtube or other light workloads your system will run cooler, and you are doing something for the environment. The downside is a minor performance reduction in the first 10 seconds of each workload. After 10s of load you are back at peak performance.
+
+## Zen3 limits cannot be raised enough, why is it not working?
+Vendors got a new way to lock the power management on Zen3, but Saku Overclock© supports those CPUs as well!
+
+There is a workaround, you can do a trick to never hit the STAPM Limit by resetting the STAPM usage. The trick works best if you set the maximum STAPM duration. Set the parameter **Time of slow frequency rise** to maximum 1000s and apply or just **disable STAPM** in **SMU Features** section.
+
+image::https://github.com/user-attachments/assets/a60574ca-97cb-4b0c-8805-50a36799beea[STAPM fix on Zen3]
+
+_Some Zen3 devices have a locked STAPM limit, **disable STAPM** in **SMU Features** section_
+
+image::https://github.com/user-attachments/assets/0edd5881-a26d-4711-b602-7360e35d8634[Disable STAPM]
+
+# Error Handling
+
+## Error Message ?:?
+Do ???. Wait for update this page! 
+
+## inpoutx64 got blocked by Anti Cheat software
+inpoutx64.dll contains inpoutx64.sys which is a driver to enable access to the whole physical memory. It is used to access the PM Table to enable monitoring. You can remove the file if you have trouble with it, adjustments will still work. But **Information page** will not work.
