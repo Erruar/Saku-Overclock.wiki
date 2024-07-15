@@ -203,8 +203,33 @@ image::https://github.com/user-attachments/assets/0edd5881-a26d-4711-b602-7360e3
 
 # Error Handling
 
-## Error Message ?:?
-Do ???. Wait for update this page! 
-
 ## inpoutx64 got blocked by Anti Cheat software
 inpoutx64.dll contains inpoutx64.sys which is a driver to enable access to the whole physical memory. It is used to access the PM Table to enable monitoring. You can remove the file if you have trouble with it, adjustments will still work. But **Information page** will not work.
+
+## Error Message **Command not found**
+Disable parameter which not found - it's locked on your platform and no way to unlock it!
+
+image::https://github.com/user-attachments/assets/0a6de56a-5621-45b7-99dd-bc88e16bee16[Command not found error]
+
+## Error Message **UNKNOWN_CMD**
+It's locked command by SMU or BIOS or something else. However, in most cases it is possible to unlock such commands, but this requires some actions, for example, activating OC1 mode in the OC Mode parameter of your BIOS. You can also try several times, EACH TIME AFTER A SECOND OR MORE, to reapply the parameters _UNSAFE_. If parameter is UNKNOWN_CMD - maybe you don't need in it?
+
+image::https://github.com/user-attachments/assets/7f8a6b51-4be1-4758-bc56-177940ba50df[UNKNOWN_CMD error]
+
+## Error Message **CMD_REJECTED_PREREQ**
+It's hardly locked command by SMU or BIOS or something else. However, in most cases it is possible to unlock such commands, but this requires some actions, for example, activating OC1 mode in the OC Mode parameter of your BIOS. You can also try several times, EACH TIME AFTER A SECOND OR MORE, to reapply the parameters _UNSAFE_. If parameter is UNKNOWN_CMD - maybe you don't need in it?
+
+image::https://github.com/user-attachments/assets/66577103-60cd-4480-a61a-85ecd533331a[CMD_REJECTED_PREREQ error]
+
+## Error Message **FAILED**
+It's error while applying the command by SMU or BIOS or something else. Reapply settings - should be fixed!
+
+image::https://github.com/user-attachments/assets/9985eb38-b305-4067-8c32-afc5b3444031[FAILED error]
+
+## Error Message **Applied with status** _number_
+It's error while applying the command by SMU or BIOS or something else. Reapply settings - should be fixed!
+
+## Error Message by **TraceIt!**
+It's error while something going wrong, so, you can take a screenshot and send it to https://github.com/Erruar/Saku-Overclock/issues/new[Issues]
+
+image::https://github.com/user-attachments/assets/f5ab1c7c-e291-4738-827d-45920c98389e[TraceIt error]
