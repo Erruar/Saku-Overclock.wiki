@@ -5,6 +5,13 @@ toc::[]
 
 # Common Questions
 
+## What processors does the program support at all?
+### Overclock page
+**Bristol Ridge, Summit Ridge, Whitehaven, Naples, Raven Ridge, Pinnacle Ridge, Colfax, Picasso, Fire Flight, Matisse, Castle Peak, Rome, Dali, Renoir, VanGogh, Vermeer, Chagall, Milan, Cezanne, Rembrandt, Lucienne, Raphael, Phoenix, Phoenix 2, Mendocino, Genoa, StormPeak, Dragon Range, Mero, Hawk Point, Strix Point, Granite Ridge, Krackan Point, Strix Halo** - Mobile and Desktop.
+### Information page 
+**Raven Ridge, Picasso, Renoir, Cezanne, Dali, Lucienne, VanGogh, Rembrandt, Mendocino, Phoenix, HawkPoint, StrixPoint** - Only **Mobile CPUs**
+**If you want to see there Desktop CPUs - Let me know, I need help with that because I haven't any Ryzen Desktop CPUs, I need remote control to your PC to collect indexes information in Saku PowerMon Pro and HWiNFO64**
+
 ## Is Ryzen Desktop supported?
 This is a rather strange question, since you already have all the options in the BIOS of your motherboard, and the value limits set in the Saku Overclock are not very suitable for computers, but yes! The program does support some processors for computers, or rather from the line: 
 
@@ -72,10 +79,22 @@ _Supported functions on Overclock page for Raphael
   SMU Features,
   Saku PowerMon Pro_
 
-To get more features use your BIOS or Ryzen Master. If both do not work for you, have a look on https://github.com/irusanov/ZenStates[ZenStates] or https://github.com/irusanov/ZenStates-Linux[ZenStates-Linux] they are focused on Desktop support.
+* Others in Desktop CPUs list
+
+_Supported functions on Overclock page for Others
+  PStates Editor,
+  SMU Commands,
+  SMU Features,
+  Saku PowerMon Pro_
+
+### Why are there so few features for Desktop processors? 
+The program is initially aimed primarily at laptops and mobile processors in general. To get more features use your BIOS or Ryzen Master. If both do not work for you, have a look on https://github.com/irusanov/ZenStates[ZenStates] or https://github.com/irusanov/ZenStates-Linux[ZenStates-Linux] they are focused on Desktop support.
 
 ## Adding functions
 If you want to help in adding more functions to Saku Overclock©, go to https://github.com/Erruar/Saku-Overclock/issues/new[Issues] and create one with desired function or go to our https://discord.gg/WzgsFvgTuh[Discord server]
+
+### I want to help adding functions for my CPU!
+**Great! Let me know (https://t.me/Erruar_Brorder[Telegram], https://discord.com/users/823807722738417674[Discord], https://discord.gg/WzgsFvgTuh[Discord server], https://x.com/ErruarB[X.com], mailto://erruarbrorder@gmail.com[Email], https://github.com/Erruar/Saku-Overclock/issues/new[Github Issues]), I need help with that because I haven't such CPUs, I need remote control to your PC/Laptop to collect indexes information in Saku PowerMon Pro and HWiNFO64**
 
 ## Help with development
 If you want to help me with developing app faster https://www.donationalerts.com/r/RubyTrack[Donation Alerts] _minimum donation 0.15$ and I'll so happy! It's easy, just click donate!_ 
@@ -85,6 +104,22 @@ If you want to contribute the project, Contributions are what make the open sour
 Don't forget to give the project a star✨, anyway! Thanks!
 
 image::https://github.com/user-attachments/assets/9367767d-43ed-4e95-9caf-d41075911c7a[Make this button Starred!]
+
+## DMCA - What is that? Can I copy this program?
+You can copy parts of the program code at will, observing the https://github.com/Erruar/Saku-Overclock/blob/master/LICENSE.md[license], everything is in the same mode. This is **just a protection** against completely copying the program or **creating programs that are too similar** in appearance (UI/UX). **Protection of the program** from **unauthorized distribution /sale without my knowledge, the statement of another person as the author of the program and the exposure of another person as the author of the code.** The program **contains** places taken from **other programs**, they **do not violate** the license of these programs, the lines of code taken are **commented out** as not mine, and the https://github.com/Erruar/Saku-Overclock[README] also indicated **what was used** in creating the project
+
+### Where can I look to DMCA sign?
+
+https://www.dmca.com/r/0l8wx4k[Of course, there]
+
+----
+An awesome ryzen laptop overclock utility for those who want real performance! - Erruar/Saku-Overclock
+
+----
+----
+Protection: This Uniform Resource Locator or URL: https://github.com/Erruar/Saku-Overclock is owned or published under permission by the owner of this channel. The audio and or video presentation is original content and or contains original content published under permission including but not limited to text, design, images, photographs, audio and video and are considered to be the Intellectual Property of the owner of this channel, whether copyrighted or not, and are protected by DMCA.com Protection Pro Service using but not limited to the Digital Millennium Copyright Act Title 17 Chapter 512 (c)(3). Reproduction or re-publication of this content is prohibited without permission. This statement and the protection service connected to it is no way a replacement of or connected to any similar statements or services provided to the content owner by this service platform.
+Digital Millennium Copyright Act: Is part of US Copyright Law. It addresses penalties for copyright infringement found on the Internet. This act protects content creators by "establishing procedures for proper notification" to OSPs when copyright infringement is identified online. Online Copyright Infringement Liability Limitation Act (OCILLA), Title II is part of the DMCA as Section 512 to the Copyright Act and creates a conditional safe harbour to liability for copyright infringement by online service providers. These procedures allow proper DMCA Takedown Notices to be filed by the owner of this website or DMCA.com, as their designated agent, to an OSP in case infringed material has been detected on their servers.
+----
 
 
 ## Undervolting Support?
