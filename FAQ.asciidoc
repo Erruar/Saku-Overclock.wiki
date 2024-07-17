@@ -137,6 +137,106 @@ Note:
 
 • 100% Voltage changing?: Of course we cannot create 100% voltage changing algorhytm for any laptops, but this method should work.
 
+## Fix 0,4 GHz on Ryzen Mobile 2000-3000th lines questions
+
+### Explanation: How to apply 0,4 GHz Ryzen Mobile fix
+
+#### **If the processor is always at 0.4 GHz**:
+Go to **Settings page**, set like me:
+
+image::https://github.com/user-attachments/assets/3b55963f-e137-42ee-8283-390cbb9f4e7f[Application Behavior]
+
+_Auto-updates are not required_
+
+Then go to **Overclock page**
+
+Open iGPU and CPU subsystem clocks section
+
+image::https://github.com/user-attachments/assets/d438c31d-daec-4b43-b458-211518bbbded[iGPU and CPU subsystem clocks section]
+
+Find **Fix 0,4 GHz frequency** and set this parameter to **Max performance**
+
+image::https://github.com/user-attachments/assets/2d335d15-efaf-4264-a3d2-35416bf0adb9[Fix 0_4 GHz frequency parameter]
+
+Apply parameters
+
+image::https://github.com/user-attachments/assets/f27c16b2-40a9-419c-90f5-f4377d9c511a[Apply parameters]
+
+
+#### **If the processor isn't always at 0.4 GHz**:
+**Solution 1:**
+
+**Do the same thing as it says in the paragraph above**. _in: If the processor is always at 0.4 GHz_
+
+**Solution 2:** ** This solution will works for any laptops, If the processor isn't always at 0.4 GHz**
+
+1: Get a USB flash drive below 16 Gb **IMPORTANT!**
+
+2: https://github.com/DavidS95/Smokeless_UMAF[Dowload UMAF]
+
+image::https://github.com/user-attachments/assets/06586e13-277d-4d47-af08-384848a83756[UMAF page]
+
+Click on UMAF_BETA.zip
+
+image::https://github.com/user-attachments/assets/49d2ffbf-4f63-4bed-9108-7a161bef25db[UMAF Dowload]
+
+Save it anywhere
+
+
+3: Format your flash drive in FAT32 filesystem
+
+4: Unpack files from UMAF_BETA.zip to your flash drive
+Should be like that:
+
+image::https://github.com/user-attachments/assets/04409d71-415d-4800-931a-12d0a1994693[Unpacked files]
+
+5: Power OFF your laptop by holding the power button
+
+6: Enter in BIOS (flash drive should be connected to your laptop)
+
+7: Go to Security, find **Secure boot** option
+
+8: Disable **Secure boot** option
+
+9: Save all settings and reboot in BIOS again
+
+10: Go to Boot order and make your flash drive to first option or boot from your flash drive via boot menu
+
+11: UMAF will loads, Go to Device manager
+
+image::https://github.com/user-attachments/assets/458a7816-04f3-41bb-aea1-91370ad3f267[UMAF Menu]
+
+12: Go to AMD CBS, and go to Zen Common Options (First section)
+
+13: Find the Core Performance Boost and set it to disable
+
+image::https://github.com/user-attachments/assets/0580db14-b119-43b4-a270-16d283e94e4a[CPB Option]
+
+Push F10 key and Y to save, then ESC, ESC, ESC, Continue
+
+14: Reboot in BIOS again and enable back Secure Boot _(Optional)_
+
+15: Use your system as normal
+
+### How did it actually works?
+**In simple terms:** Such processors have special, preset frequency states created for tests, and we can enter the processor into these states, as a result of which all its cores and subsystems will operate at the same frequency fixed by these states.
+
+**Expert**: We force the processor to switch to AcBtc, which is described in AcBtc.h in AGESA, the processor uses RAMStates and cannot work in any other way, its frequencies and subsystems are fixed at preset frequencies described in AcBtc states, and in no other way it will work, no matter what conditions, until until the processor exits the AcBtc state. If you're not an expert, there's no point Googling it.
+
+Since this is a test condition debug, it starts to work adequately, ignoring all other factors
+
+### Can I change the frequency of these states?
+Unfortunately, **no**, these frequencies are declared in AcBtc.h and there is no way to get more than 2400 MHz.
+
+### Can I apply this fix to one core or several but not all cores?
+Against, **no**, these frequencies are declared in AcBtc.h and there is no way to set these freq states to one core or several but not all cores, only whole all CPU and subsystems.
+
+### Why are there so many states?
+They are only needed to fix the problem, even if it affected some states, let's say the maximum performance is no longer working and the processor is still at 0.4 GHz and behaves like a corpse - you can try the next state.
+
+### Will it works for other CPUs, non Raven, Dali, Picasso?
+Unfortunately, **no**, this will not work for other processors, since **AMD cut it out on other platforms** and it will not be possible to fix 0.4 GHz there.
+
 ## Does it keep the values after restart?
 You can add app in autostart with Windows, set close app to tray when it opening, set autoapply when opening, check for updates and I recommend to enable - **Reapply latest setting every**. Enable it and set to 3-7. This value is enough. And enable **Reapply only safe parameters** **Note:** _ROG Ally have issues with Power limits because this device has own app for tuning Powers, don't enable this option if you are using ROG Ally (any revision)._ 
 
