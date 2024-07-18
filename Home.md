@@ -8,7 +8,7 @@
   <p align="center">
     An awesome laptop overclock utility for those who want real performance!
     <br />
-    <a href="https://github.com/Erruar/Saku-Overclock/wiki"><strong>Welcome to the Saku-Overclock wiki!<br />Read FAQ »</strong></a>
+    <a href="https://github.com/Erruar/Saku-Overclock/wiki/FAQ"><strong>Welcome to the Saku-Overclock wiki!<br />Read FAQ »</strong></a>
     <br />
     <br />
     <a href="https://github.com/Erruar/Saku-Overclock/wiki/Supported%E2%80%90Models">Supported CPU Models</a>
