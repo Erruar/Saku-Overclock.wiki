@@ -13,7 +13,7 @@ Supported Parameters:
 | ----------------------------------------------------------------------------- | -------------------------------------- | ----------------------------- | ------- | --------------------------------------------------------------------------- |
 | CPU Overclocking<br>Section                                                   | ✅                                      | ✅                             | ✅       | ✅                                                                           |
 | Max CPU temp                                                                  | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| Max cHTC temp                                                                 | ⚠                                      | ✅                             | ✅       | ✅                                                                           |
+| Max cHTC temp                                                                 | ⚠                                      | ⚠                             | ⚠       | ⚠                                                                           |
 | Sustained Power<br>Limit (STAPM)                                              | ✅                                      | ✅                             | ✅       | ⚠                                                                           |
 | Actual Power<br>Limit (Real, FAST)                                            | ✅                                      | ✅                             | ✅       | ✅                                                                           |
 | Average Power <br>Limit (AVG, SLOW)                                           | ✅                                      | ✅                             | ✅       | ✅                                                                           |
@@ -63,41 +63,12 @@ Supported Parameters:
 | SMU Functions<br>Manager                                                      | ✅                                      | ✅                             | ✅       | ✅                                                                           |
 
 ## Details for ⚠
-### Raven gfxclk
-- command is accepted
-- no value change can be found or measured on 2500U
-- on some devices it will work if you avoid using frequencies multiple of 10. Play around with values like 917, and it may work.
+### Max cHTC Temperature
+- command is accepred
+- on most devices error while applying and no results
+- can be changed directly in A01D_DXE BIOS settings if command isn't working
 
-### STTv2 Dependencies Renoir / Lucienne / Cezanne
-
-#### stapm-limit
-Only usable if STTv2 is disabled, if STTv2 is enabled:
-- command is accepted
-- value does change, but gets directly overwritten by STTv2 (fast-limit or skin-temp-limit)
-
-#### stapm-time
-Only usable if STTv2 is disabled, if STTv2 is enabled:
-- command is accepted
-- no value change
-
-#### dgpu-skin-temp apu-skin-temp skin-temp-limit
-Only usable if STTv2 is enabled, If STTv2 is disabled:
-- command is accepted
-- limit does change, but has no effect because usage value is not reported
-
-### Renoir psi0
-- command is accepted
-- value does change, default limit is 0 and the psi0 usage does always report 0 on PRO 4750U
-
-### Renoir apu-slow-limit
-- command is accepted
-- value does change, but we cannot see any difference on PRO 4750U
-
-  *if there is no limit from 'apu-skin-temp' and stapm/fast/slow/skin power setting, it will take effect.
-
-  tested on Lenovo XiaoXin Pro 13ARE 2020 4800U (BIOS:F0CN30WW)
-
-## Custom value range for Zen3
+## Custom STAPM value range for Zen3
 With Zen3 AMD did add a new way to prevent adjustments beyond a definable point. Vendors can now apply upper limits to all PM Table values.
 
 For Example: if the Manufacture decide to limit your device to VRM Current of 60A or SLOW Limit of 35W the following things will happen:
@@ -108,9 +79,9 @@ For Example: if the Manufacture decide to limit your device to VRM Current of 60
 Luicenne don't have this new feature because it is Zen2. For example, HP does ship Luicenne and Cezanne in the same product line but only the Cezanne APUs do have this new value range cap.
 
 We are not sure which parameters can capped by the new limit. So far, we did see this feature in action for these parameters:
-- fast-limit (30W HP Probook 455 G8 with 5600U)
-- slow-limit (25W HP Probook 455 G8 with 5600U)
-- vrm-current (60A Lenovo Legion 7 with 5900HX)
+- Actual Power Limit (Real, FAST) (30W HP Probook 455 G8 with 5600U)
+- Average Power Limit (AVG, SLOW) (25W HP Probook 455 G8 with 5600U)
+- VRM Max TDC (60A Lenovo Legion 7 with 5900HX)
 
 We have found at least one workaround. A clever combination of Limit and Time change commands in the correct order with the correct delay can reset the STAPM time. Resetting the timer allows to never reach the STAPM limit. It does only help if you have a Zen3 device with disabled SSTv2 (STAPM will be used in this case) and if your vendor did limit the range of allowed value to an insufficient maximum.
 1. Reduce STAPM limit by 5W
@@ -126,6 +97,57 @@ There is an untested adjustment which may makes this workaround unnecessary. But
 - or if you want to do it on Windows: https://www.reddit.com/r/Amd/comments/gzd96u/for_anyone_having_problems_getting_ryzen/
 
 If you want to try it out, let us know if this does help to extend this documentation.
+
+### PSI0 values
+- commands are accepted
+- value does change, default limit is 0 and the psi0 usage does always report 0
+
+### Picasso Min-max VCE (VCN) Clock
+- Picasso CPUs line doesn't support custom frequency for Video Core Next Unit
+
+Small Annotation
+>Have you ever heard of Quick Sync Video or NVENC? Maybe CUDA sounds familiar. All of the three are hardware acceleration technologies developed by Intel and Nvidia, respectively. AMD also has its own unique hardware accelerated video encoding/decoding technique. That was VCE, now evolved into VCN. In this text, you will know what VCE/VCN is, and what AMD GPUs/APUs support VCE. Generally speaking, VCE is a kind of hardware accelerated video encoding mode in AMD. Surely there is hardware accelerated video decoder as well - UVD (Unified Video Decoder). AMD integrates a Multimedia Accelerator in its GPUs and APUs, inside which ASIC[1] - VCE implements H.264 / MPEG-4 AVC video encoding only. VCE is the abbreviateion of Video Coding Engine. There are some other full names: Video Coding Engine, Video Compression Engine or Video Codec Engine. VCE is also known as AMF - Advanced Media Framework.
+
+### Raven Min-max iGPU Clock
+- command is accepted
+- no value change can be found or measured on 2500U
+- on some devices it will work if you avoid using frequencies multiple of 10. Play around with values like 917, and it may work.
+- on some devices **UNKNOWN_CMD** and no way to interact with it
+
+### STTv2 Dependencies Renoir / Lucienne / Cezanne
+
+#### What is that STTv2?
+
+![STTv2](https://github.com/user-attachments/assets/1a249d8c-8e2a-43ef-a438-e3ba4504b9e1)
+
+> Image source: https://www.anandtech.com/show/15624/amd-details-renoir-the-ryzen-mobile-4000-series-7nm-apu-uncovered/4
+
+STTv2 is a new algorithm for **AMD SmartShift** and System Temperature Tracking, which locking the STAPM and use whole all Laptop TDP level (CPU + dGPU) as Power Limit for power efficiency.
+
+#### Sustained Power Limit (STAPM)
+Only usable if STTv2 is disabled, if STTv2 is enabled:
+- command is accepted
+- value does change, but gets directly overwritten by STTv2 (Actual Power Limit (Real, FAST) or Laptop Power Limit parameters)
+
+#### stapm-time
+Only usable if STTv2 is disabled, if STTv2 is enabled:
+- command is accepted
+- no value change
+
+#### dgpu-skin-temp apu-skin-temp skin-temp-limit
+Only usable if STTv2 is enabled, If STTv2 is disabled:
+- command is accepted
+- limit does change, but has no effect because usage value is not reported
+
+### Renoir apu-slow-limit
+- command is accepted
+- value does change, but we cannot see any difference on PRO 4750U
+
+  *if there is no limit from 'apu-skin-temp' and stapm/fast/slow/skin power setting, it will take effect.
+
+  tested on Lenovo XiaoXin Pro 13ARE 2020 4800U (BIOS:F0CN30WW)
+
+
 
 # Processors of contributors
 The following processors was used to create the support matrix
