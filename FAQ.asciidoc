@@ -6,8 +6,10 @@ toc::[]
 # Common Questions
 
 ## What processors does the program support at all?
+
 ### Overclock page
 **Bristol Ridge, Summit Ridge, Whitehaven, Naples, Raven Ridge, Pinnacle Ridge, Colfax, Picasso, Fire Flight, Matisse, Castle Peak, Rome, Dali, Renoir, VanGogh, Vermeer, Chagall, Milan, Cezanne, Rembrandt, Lucienne, Raphael, Phoenix, Phoenix 2, Mendocino, Genoa, StormPeak, Dragon Range, Mero, Hawk Point, Strix Point, Granite Ridge, Krackan Point, Strix Halo** - Mobile and Desktop.
+
 ### Information page 
 **Raven Ridge, Picasso, Renoir, Cezanne, Dali, Lucienne, VanGogh, Rembrandt, Mendocino, Phoenix, HawkPoint, StrixPoint** - Only **Mobile CPUs**
 **If you want to see there Desktop CPUs - Let me know, I need help with that because I haven't any Ryzen Desktop CPUs, I need remote control to your PC to collect indexes information in Saku PowerMon Pro and HWiNFO64**
@@ -62,7 +64,7 @@ _Supported functions on Overclock page for Matisse and Vermeer
 _Supported functions on Overclock page for Raphael
   enable-feature,
   disable-feature,
-  stapm-limit,
+  stapm-limit (Not an actual STAPM, just overall power limit),
   vrm-current,
   vrmmax-current,
   tctl-temp,
@@ -154,7 +156,7 @@ Open iGPU and CPU subsystem clocks section
 
 image::https://github.com/user-attachments/assets/d438c31d-daec-4b43-b458-211518bbbded[iGPU and CPU subsystem clocks section]
 
-Find **Fix 0,4 GHz frequency** and set this parameter to **Max performance**
+Find **Fix 0,4 GHz frequency** and set this parameter to **Max performance** and set the checkbox to checked state
 
 image::https://github.com/user-attachments/assets/2d335d15-efaf-4264-a3d2-35416bf0adb9[Fix 0_4 GHz frequency parameter]
 
@@ -233,6 +235,9 @@ Against, **no**, these frequencies are declared in AcBtc.h and there is no way t
 
 ### Why are there so many states?
 They are only needed to fix the problem, even if it affected some states, let's say the maximum performance is no longer working and the processor is still at 0.4 GHz and behaves like a corpse - you can try the next state.
+
+### How to disable this fix?
+You can disable this fix simply by set it to **Auto/Disabled** then apply all parameters and then uncheck the checkbox with **Fix 0,4 GHz frequency** and apply again.
 
 ### Will it works for other CPUs, non Raven, Dali, Picasso?
 Unfortunately, **no**, this will not work for other processors, since **AMD cut it out on other platforms** and it will not be possible to fix 0.4 GHz there.
@@ -352,7 +357,7 @@ It's locked command by SMU or BIOS or something else. However, in most cases it 
 image::https://github.com/user-attachments/assets/7f8a6b51-4be1-4758-bc56-177940ba50df[UNKNOWN_CMD error]
 
 ## Error Message **CMD_REJECTED_PREREQ**
-It's hardly locked command by SMU or BIOS or something else. However, in most cases it is possible to unlock such commands, but this requires some actions, for example, activating OC1 mode in the OC Mode parameter of your BIOS. You can also try several times, EACH TIME AFTER A SECOND OR MORE, to reapply the parameters _UNSAFE_. If parameter is UNKNOWN_CMD - maybe you don't need in it?
+It's hardly locked command by SMU or BIOS or something else. However, in most cases it is possible to unlock such commands, but this requires some actions, for example, activating OC1 mode in the OC Mode parameter of your BIOS. You can also try several times, EACH TIME AFTER A SECOND OR MORE, to reapply the parameters _UNSAFE_. If parameter is CMD_REJECTED_PREREQ - maybe you don't need in it?
 
 image::https://github.com/user-attachments/assets/66577103-60cd-4480-a61a-85ecd533331a[CMD_REJECTED_PREREQ error]
 
