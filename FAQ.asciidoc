@@ -11,8 +11,9 @@ toc::[]
 **Bristol Ridge, Summit Ridge, Whitehaven, Naples, Raven Ridge, Pinnacle Ridge, Colfax, Picasso, Fire Flight, Matisse, Castle Peak, Rome, Dali, Renoir, VanGogh, Vermeer, Chagall, Milan, Cezanne, Rembrandt, Lucienne, Raphael, Phoenix, Phoenix 2, Mendocino, Genoa, StormPeak, Dragon Range, Mero, Hawk Point, Strix Point, Granite Ridge, Krackan Point, Strix Halo** - Mobile and Desktop.
 
 ### Information page 
+**Any Ryzen processor. If it's not mobile you can select between PowerTable + WMI info updating method or only WMI info updating method. On Desktop CPUs you will see less information than on mobile and it can be incorrect! The PowerTable + WMI approach uses the anticipation method, which in turn once gets the information using WMI, and then searches for this information in PowerTable to update it from PowerTable, as WMI is very slow and requires a lot of resources to update the information. Of course this method can gave you incorrect results and you will be noticed about that.**
 **Raven Ridge, Picasso, Renoir, Cezanne, Dali, Lucienne, VanGogh, Rembrandt, Mendocino, Phoenix, HawkPoint, StrixPoint** - Only **Mobile CPUs**
-**If you want to see there Desktop CPUs - Let me know, I need help with that because I haven't any Ryzen Desktop CPUs, I need remote control to your PC to collect indexes information in Saku PowerMon Pro and HWiNFO64**
+**If you want to see more info for your CPUs - Let me know, I need help with that because I haven't such Ryzen CPUs as you have, I need remote control to your PC/Laptop to collect indexes information in Saku PowerMon Pro and HWiNFO64**
 
 ## Is Ryzen Desktop supported?
 This is a rather strange question, since you already have all the options in the BIOS of your motherboard, and the value limits set in the Saku Overclock are not very suitable for computers, but yes! The program does support some processors for computers, or rather from the line: 
