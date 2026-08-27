@@ -10,37 +10,30 @@ Basically almost all Ryzen CPUs like Ryzen 7 7435HS and last A-Series 8000 and 9
 
 Saku Overclock was designed to work with **mobile** processors but it will also work on **desktop** with less effect. To get more features on **desktop** use your BIOS or Ryzen Master. If both do not work for you, have a look on https://github.com/irusanov/ZenStates[ZenStates] or https://github.com/irusanov/ZenStates-Linux[ZenStates-Linux] they are focused on Desktop support.
 
-## Help with development
-If you want to help me with developing app faster https://www.donationalerts.com/r/RubyTrack[Donation Alerts] _minimum donation 0.15$ and I'll so happy! It's easy, just click donate!_ 
+# Error Handling
 
-## Contributing
-If you want to contribute the project, Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**. If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
-Don't forget to give the project a star✨, anyway! Thanks!
+## inpoutx64 got blocked by Anti Cheat software
+inpoutx64.dll contains inpoutx64.sys which is a driver to enable access to physical memory. It is used to access the PM Table to enable monitoring.
 
-image::https://github.com/user-attachments/assets/9367767d-43ed-4e95-9caf-d41075911c7a[Make this button Starred!]
+## Error message "Unknown command. Check compatibility"
+Disable parameter which not found - it's locked on your platform and no way to unlock it!
 
-## DMCA - What is that? Can I copy this program?
-You can copy parts of the program code at will, observing the https://github.com/Erruar/Saku-Overclock/blob/master/LICENSE.md[license], everything is in the same mode. DMCA is **just a protection** against completely copying the program or **creating programs that are too similar** in appearance (UI/UX). **Protection of the program** from **unauthorized distribution /sale without my knowledge, the statement of another person as the author of the program and the exposure of another person as the author of the code.** The program **contains** places taken from **other programs**, they **do not violate** the license of these programs, the lines of code taken are **commented out** as not mine, and the https://github.com/Erruar/Saku-Overclock[README] also indicated **what was used** in creating the project
+image::https://github.com/user-attachments/assets/0a6de56a-5621-45b7-99dd-bc88e16bee16[Command not found error]
 
-### Copyright policy
-**I allow the placement of releases of my application on external sources, external servers, but I am AGAINST completely copying the source code anywhere other than the forks of my application, and I am also against completely copying my Readme and placing it somewhere. I allow copying of my product to other sites ONLY WITH THE INDICATION OF ME AS THE AUTHOR IN THE TEXT. Everything else will be required to delete or resolve this issue.**
+## Error message "Command is blocked by a condition. Execute the condition and try again"
+It's hardly locked command by SMU or BIOS or something else. However, in most cases it is possible to unlock such commands, but this requires some actions, for example, activating OC1 mode in the OC Mode parameter of your BIOS. You can also try several times, EACH TIME AFTER A SECOND OR MORE, to reapply the parameters _UNSAFE_. If parameter is CMD_REJECTED_PREREQ - maybe you don't need in it?
 
-### What is the best way to copy my app to your site?
-Please **install** my program, it's not difficult and take some **your screenshots** of my program. Rate app work and write a review. Your feedback. Instead of copying the Readme completely, write something from yourself or rephrase it, I won't mind seeing something like this, for example, it was done on https://www.softpedia.com/get/Tweak/System-Tweak/Saku-Overclock.shtml#download[Softpedia] and on https://www.top4download.com/saku-overclock/tuykfucn.html[Top4Downloads]. And don't forget to specify me as the author of the program! Just links to the program are not enough, you need to specify me as the author, I am trying for you alone and I hope that you understand if I wrote this, then there have already been cases. It would be great if you also provided a link to our https://discord.gg/WzgsFvgTuh[discord community]. Thanks for understanding.
+image::https://github.com/user-attachments/assets/66577103-60cd-4480-a61a-85ecd533331a[CMD_REJECTED_PREREQ error]
 
-### Where can I look to DMCA sign?
+## Error message "Processor was unable to execute the command. Try again"
+It's error while applying the command by SMU or BIOS or something else. Reapply settings - should be fixed!
 
-https://www.dmca.com/r/0l8wx4k[Of course, there]
+image::https://github.com/user-attachments/assets/9985eb38-b305-4067-8c32-afc5b3444031[FAILED error]
 
-----
-An awesome ryzen laptop overclock utility for those who want real performance! - Erruar/Saku-Overclock
+## Error message by **TraceIt!**
+It's error while something going wrong, so, you can take a screenshot and send it to https://github.com/Erruar/Saku-Overclock/issues/new[Issues]
 
-----
-----
-Protection: This Uniform Resource Locator or URL: https://github.com/Erruar/Saku-Overclock is owned or published under permission by the owner of this channel. The audio and or video presentation is original content and or contains original content published under permission including but not limited to text, design, images, photographs, audio and video and are considered to be the Intellectual Property of the owner of this channel, whether copyrighted or not, and are protected by DMCA.com Protection Pro Service using but not limited to the Digital Millennium Copyright Act Title 17 Chapter 512 (c)(3). Reproduction or re-publication of this content is prohibited without permission. This statement and the protection service connected to it is no way a replacement of or connected to any similar statements or services provided to the content owner by this service platform.
-Digital Millennium Copyright Act: Is part of US Copyright Law. It addresses penalties for copyright infringement found on the Internet. This act protects content creators by "establishing procedures for proper notification" to OSPs when copyright infringement is identified online. Online Copyright Infringement Liability Limitation Act (OCILLA), Title II is part of the DMCA as Section 512 to the Copyright Act and creates a conditional safe harbour to liability for copyright infringement by online service providers. These procedures allow proper DMCA Takedown Notices to be filed by the owner of this website or DMCA.com, as their designated agent, to an OSP in case infringed material has been detected on their servers.
-----
-
+image::https://github.com/user-attachments/assets/f5ab1c7c-e291-4738-827d-45920c98389e[TraceIt error]
 
 ## Undervolting Support?
 You can control the voltage with **Curve Optimizer** options on **Overclocking page**. 
@@ -200,27 +193,33 @@ _Some Zen3 devices have a locked STAPM limit, **disable STAPM** in **SMU Feature
 
 image::https://github.com/user-attachments/assets/0edd5881-a26d-4711-b602-7360e35d8634[Disable STAPM]
 
-# Error Handling
+## Help with development
+If you want to help me with developing app faster https://www.donationalerts.com/r/RubyTrack[Donation Alerts] _minimum donation 0.15$ and I'll so happy! It's easy, just click donate!_ 
 
-## inpoutx64 got blocked by Anti Cheat software
-inpoutx64.dll contains inpoutx64.sys which is a driver to enable access to physical memory. It is used to access the PM Table to enable monitoring.
+## Contributing
+If you want to contribute the project, Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**. If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
+Don't forget to give the project a star✨, anyway! Thanks!
 
-## Error message "Unknown command. Check compatibility"
-Disable parameter which not found - it's locked on your platform and no way to unlock it!
+image::https://github.com/user-attachments/assets/9367767d-43ed-4e95-9caf-d41075911c7a[Make this button Starred!]
 
-image::https://github.com/user-attachments/assets/0a6de56a-5621-45b7-99dd-bc88e16bee16[Command not found error]
+## DMCA - What is that? Can I copy this program?
+You can copy parts of the program code at will, observing the https://github.com/Erruar/Saku-Overclock/blob/master/LICENSE.md[license], everything is in the same mode. DMCA is **just a protection** against completely copying the program or **creating programs that are too similar** in appearance (UI/UX). **Protection of the program** from **unauthorized distribution /sale without my knowledge, the statement of another person as the author of the program and the exposure of another person as the author of the code.** The program **contains** places taken from **other programs**, they **do not violate** the license of these programs, the lines of code taken are **commented out** as not mine, and the https://github.com/Erruar/Saku-Overclock[README] also indicated **what was used** in creating the project
 
-## Error message "Command is blocked by a condition. Execute the condition and try again"
-It's hardly locked command by SMU or BIOS or something else. However, in most cases it is possible to unlock such commands, but this requires some actions, for example, activating OC1 mode in the OC Mode parameter of your BIOS. You can also try several times, EACH TIME AFTER A SECOND OR MORE, to reapply the parameters _UNSAFE_. If parameter is CMD_REJECTED_PREREQ - maybe you don't need in it?
+### Copyright policy
+**I allow the placement of releases of my application on external sources, external servers, but I am AGAINST completely copying the source code anywhere other than the forks of my application, and I am also against completely copying my Readme and placing it somewhere. I allow copying of my product to other sites ONLY WITH THE INDICATION OF ME AS THE AUTHOR IN THE TEXT. Everything else will be required to delete or resolve this issue.**
 
-image::https://github.com/user-attachments/assets/66577103-60cd-4480-a61a-85ecd533331a[CMD_REJECTED_PREREQ error]
+### What is the best way to copy my app to your site?
+Please **install** my program, it's not difficult and take some **your screenshots** of my program. Rate app work and write a review. Your feedback. Instead of copying the Readme completely, write something from yourself or rephrase it, I won't mind seeing something like this, for example, it was done on https://www.softpedia.com/get/Tweak/System-Tweak/Saku-Overclock.shtml#download[Softpedia] and on https://www.top4download.com/saku-overclock/tuykfucn.html[Top4Downloads]. And don't forget to specify me as the author of the program! Just links to the program are not enough, you need to specify me as the author, I am trying for you alone and I hope that you understand if I wrote this, then there have already been cases. It would be great if you also provided a link to our https://discord.gg/WzgsFvgTuh[discord community]. Thanks for understanding.
 
-## Error message "Processor was unable to execute the command. Try again"
-It's error while applying the command by SMU or BIOS or something else. Reapply settings - should be fixed!
+### Where can I look to DMCA sign?
 
-image::https://github.com/user-attachments/assets/9985eb38-b305-4067-8c32-afc5b3444031[FAILED error]
+https://www.dmca.com/r/0l8wx4k[Of course, there]
 
-## Error message by **TraceIt!**
-It's error while something going wrong, so, you can take a screenshot and send it to https://github.com/Erruar/Saku-Overclock/issues/new[Issues]
+----
+An awesome ryzen laptop overclock utility for those who want real performance! - Erruar/Saku-Overclock
 
-image::https://github.com/user-attachments/assets/f5ab1c7c-e291-4738-827d-45920c98389e[TraceIt error]
+----
+----
+Protection: This Uniform Resource Locator or URL: https://github.com/Erruar/Saku-Overclock is owned or published under permission by the owner of this channel. The audio and or video presentation is original content and or contains original content published under permission including but not limited to text, design, images, photographs, audio and video and are considered to be the Intellectual Property of the owner of this channel, whether copyrighted or not, and are protected by DMCA.com Protection Pro Service using but not limited to the Digital Millennium Copyright Act Title 17 Chapter 512 (c)(3). Reproduction or re-publication of this content is prohibited without permission. This statement and the protection service connected to it is no way a replacement of or connected to any similar statements or services provided to the content owner by this service platform.
+Digital Millennium Copyright Act: Is part of US Copyright Law. It addresses penalties for copyright infringement found on the Internet. This act protects content creators by "establishing procedures for proper notification" to OSPs when copyright infringement is identified online. Online Copyright Infringement Liability Limitation Act (OCILLA), Title II is part of the DMCA as Section 512 to the Copyright Act and creates a conditional safe harbour to liability for copyright infringement by online service providers. These procedures allow proper DMCA Takedown Notices to be filed by the owner of this website or DMCA.com, as their designated agent, to an OSP in case infringed material has been detected on their servers.
+----
