@@ -1,189 +1,77 @@
-# CPU Family Support Functions Table
+## Overall information
+Saku Overclock support various devices: from desktops to laptops, mini-pcs, embedded systems and aio devices. The key feature of those devices is AMD Ryzen or last A-Series compatible processor. Program will open in **Intel** processor but can't adjust any settings or monitor sensors. Program is designed to work with **AMD** processors. Device manufacturer (vendor) does not matter even if its noname brand, program **will run on any device with a compatible processor**. The manufacturer only affects the availability of certain program features such as power limits, frequency settings, oc mode, etc, but in real cases most likely you will get all functionality without any issues.
 
-* ✅ Supported 
-* ⚠ Supported, but strange effect
-* ⛔ Fully not supported or command haven't found
+## Compatible processors
+There you can find your processor name/generation and determine if your system is supported by Saku Overclock
 
-## Overclocking page
-### Ryzen Mobile
+| Cpu line / Generation                                                                                                                                                                                                                                                                                                         | Settings change                           | Sensor monitoring                        |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------- |
+| Intel ----                                                                                                                                                                                                                                                                                                                    | ❌ **Intel processors are not compatible** | ❌**Intel processors are not compatible** |
+| AMD E2, A4, A6, A8, A9, A10, A12, FX processors **with** numbers 8--- and 9---, last A-Series line. examples: FX-9800p, A12-9800, A9-9420, etc                                                                                                                                                                                | ✅                                         | ✅                                        |
+| AMD Ryzen 3, Ryzen 5, Ryzen 7, Ryzen 9, Ryzen AI, AMD Athlon, AMD Custom CPU, AMD Custom APU, AMD Z1, AMD Z2, basically everything started from 2017 up to current year. examples: AMD Ryzen 3 2200U, AMD Ryzen 5 1600, AMD Athlon 300U, AMD Athlon 3000G, AMD Ryzen 7 7435HS, AMD Ryzen 9 9950X3D, AMD Ryzen Z1 Extreme, etc | ✅                                         | ✅                                        |
+Saku Overclock support all Ryzen processors starting from 1000 up to newest Ryzen AI 400 models. If you notice incorrect behavior or problems, please contact me in our  [Discord community](https://discord.com/invite/eFcP6TSjEZ) or in our [Github Issues](https://github.com/Erruar/Saku-Overclock/issues/new).
 
-Supported Parameters:
+## Compatible features
+> Starting from **4000** ryzen processors line amd implemented **hard restrictions** for some oc features such as **overclocking** and **undervolting**. There you can find table with restrictions on some systems
 
-| Common<br>features                                                            | Raven<br>Dali<br>Picasso<br>FireFlight | Renoir<br>Lucienne<br>Cezanne | VanGogh | Mendocino<br>Rembrandt<br>Phoenix<br>Phoenix 2<br>StrixPoint<br>DragonRange |
-| ----------------------------------------------------------------------------- | -------------------------------------- | ----------------------------- | ------- | --------------------------------------------------------------------------- |
-| CPU Overclocking<br>Section                                                   | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| Max CPU temp                                                                  | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| Max cHTC temp                                                                 | ⚠                                      | ⚠                             | ⚠       | ⚠                                                                           |
-| Sustained Power<br>Limit (STAPM)                                              | ✅                                      | ✅                             | ✅       | ⚠                                                                           |
-| Actual Power<br>Limit (Real, FAST)                                            | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| Average Power <br>Limit (AVG, SLOW)                                           | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| Time of slow<br>freq rise                                                     | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| Time of fast<br>freq rise                                                     | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| VRM Tuning<br>Section                                                         | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| VRM Max EDC                                                                   | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| VRM Max TDC                                                                   | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| SoC Max EDC                                                                   | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| SoC Max TDC                                                                   | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| PSI0 VDD <br>Max EDC                                                          | ⚠                                      | ⚠                             | ✅       | ✅                                                                           |
-| PSI0 SoC <br>Max EDC                                                          | ⚠                                      | ⚠                             | ✅       | ✅                                                                           |
-| Restore freq<br>time<br>(Prochot deassert)                                    | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| iGPU and CPU<br>Subsystem clocks<br>Section                                   | ✅                                      | ⛔                             | ⛔       | ⛔                                                                           |
-| Min-max<br>SoC clock                                                          | ✅                                      | ⛔                             | ⛔       | ⛔                                                                           |
-| Min-max<br>Inf fabric clock                                                   | ✅                                      | ⛔                             | ⛔       | ⛔                                                                           |
-| Min-max<br>VCE clock<br>(VCN)                                                 | ⚠                                      | ⛔                             | ⛔       | ⛔                                                                           |
-| Min-max<br>Data Latch clock                                                   | ✅                                      | ⛔                             | ⛔       | ⛔                                                                           |
-| Min-max<br>iGPU Clock                                                         | ⚠                                      | ⛔                             | ⛔       | ⛔                                                                           |
-| Min-max<br>CPU Freq                                                           | ⚠                                      | ⛔                             | ⛔       | ⛔                                                                           |
-| Fix dGPU freq<br>State                                                        | ⚠                                      | ⛔                             | ⛔       | ⛔                                                                           |
-| Fix 0,4 GHz freq                                                              | ✅                                      | ⛔                             | ⛔       | ⛔                                                                           |
-| Advanced CPU<br>Parameters<br>Section                                         | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| Advanced OC<br>(OC MODE)                                                      | ⚠                                      | ✅                             | ✅       | ✅                                                                           |
-| iGPU Max TDC                                                                  | ⛔                                      | ⛔                             | ✅       | ⛔                                                                           |
-| PBO Scalar                                                                    | ⚠                                      | ✅                             | ⛔       | ✅                                                                           |
-| VRM CVIP TDC                                                                  | ⛔                                      | ⛔                             | ✅       | ⛔                                                                           |
-| iGPU Max EDC                                                                  | ⛔                                      | ⛔                             | ✅       | ⛔                                                                           |
-| PSI3 CPU Max <br>EDC                                                          | ⛔                                      | ⛔                             | ✅       | ⛔                                                                           |
-| PSI3 GFX Max <br>EDC                                                          | ⛔                                      | ⛔                             | ✅       | ⛔                                                                           |
-| iGPU Max Temp                                                                 | ⛔                                      | ⚠                             | ⛔       | ✅                                                                           |
-| dGPU Max Temp                                                                 | ⛔                                      | ⚠                             | ⛔       | ✅                                                                           |
-| iGPU Actual <br>Power Limit                                                   | ⛔                                      | ⚠                             | ⛔       | ✅                                                                           |
-| Laptop Power<br>Limit                                                         | ⛔                                      | ⚠                             | ⛔       | ⛔                                                                           |
-| Fixed iGPU<br>Freq                                                            | ⛔                                      | ✅                             | ✅       | ✅                                                                           |
-| Fixed CPU<br>Freq                                                             | ⚠                                      | ✅                             | ⛔       | ✅                                                                           |
-| Fixed CPU<br>Voltage                                                          | ⚠                                      | ✅                             | ⛔       | ⛔                                                                           |
-| Preferred Mode                                                                | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| CPU Power States<br>Section                                                   | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| All parameters <br>From CPU <br>Power States<br>Section                       | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| PState Voltage<br>Changing                                                    | ✅                                      | ✅                             | ⛔       | ⛔                                                                           |
-| All Cores Curve<br>Optimizer Setting<br>s Section                             | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| All parameters <br>From All Cores <br>Curve<br>Optimizer Setting<br>s Section | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| Per Core Curve <br>Optimizer Setting<br>s Section                             | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| All parameters <br>From Per Core <br>Curve Optimizer <br>Settings Section     | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| SMU Parameters<br>Editor Section                                              | ✅                                      | ✅                             | ✅       | ✅                                                                           |
-| SMU Functions<br>Manager                                                      | ✅                                      | ✅                             | ✅       | ✅                                                                           |
+| Cpu line / Codename                                       | Undervolting    | Overclocking |
+| --------------------------------------------------------- | --------------- | ------------ |
+| A-Series 8000, 9000, Carrizo, Bristol RIdge, Stoney Ridge | ✅(with igpu uv) | ❌            |
 
-## Details for ⚠
-### Max cHTC Temperature
-- command is accepred
-- on most devices error while applying and no results
-- can be changed directly in A01D_DXE BIOS settings if command isn't working
+Ryzen CPU lines (numbers after model, like Ryzen 5 1600 -> 1000 line, Ryzen 7 7435HS -> 7000 line). You can google for your CPU model and find your **Codename**, with it you can faster **determine** what features are available for your system. The manufacturer **CAN** affects the availability of certain program features, you might notice some features actually available or unavailable depends on device vendor, its not a bug and its in most cases **unfixable**. If you see characters nearby line - it means those characters are required for this feature, like Ryzen 5 5500U **do not support** undervolting in normal way, but Ryzen 5 5900HX **do**, you can find Mobile 5000, then Mobile 5000HX, if you have Ryzen 5 5500U or any other character after line number name then you should look for usual Mobile 5000, if you have Ryzen 5 5900HX then you should look for Mobile 5000HX in table
 
-## Custom STAPM value range for Zen3
-With Zen3 AMD did add a new way to prevent adjustments beyond a definable point. Vendors can now apply upper limits to all PM Table values.
+| Cpu line / Codename                             | Undervolting     | Overclocking      |
+| ----------------------------------------------- | ---------------- | ----------------- |
+| Desktop 1000, 2000 Stoney Ridge, Pinnacle Ridge | ✅(w-out igpu uv) | ❌                 |
+| Mobile 2000, 3000 Raven Ridge, Dali, Picasso    | ✅                | ❌(deps on system) |
+| Desktop 2000, 3000 Raven Ridge, Dali, Picasso   | ✅                | ✅                 |
+| Desktop 3000 Matisse                            | ✅(w-out igpu uv) | ✅                 |
+| Mobile 4000 Renoir                              | ✅                | ❌(deps on system) |
+| Desktop 4000 Renoir                             | ✅                | ✅                 |
+| Mobile 5000 Cezanne, Lucienne                   | ❌                | ❌                 |
+| Mobile 5000ES (Engeneering Sample) Cezanne      | ✅                | ✅                 |
+| Mobile 5000HX Cezanne                           | ✅                | ✅                 |
+| Desktop 5000 Cezanne, Vermeer                   | ✅(w-out igpu uv) | ❌                 |
+| Desktop 5000G Cezanne                           | ✅                | ❌                 |
+| Desktop 5000X Vermeer                           | ✅(w-out igpu uv) | ✅                 |
+| Mobile 6000 Rembrandt                           | ❌                | ❌                 |
+| Mobile Ryzen 9 6000 Rembrandt (like HS)         | ✅                | ❌                 |
+| Mobile 6000ES (Engeneering Sample) Rembrandt    | ✅                | ✅                 |
+| Mobile 6000HX Rembrandt                         | ✅                | ✅                 |
+| Mobile 7000 Mendocino, Rembrandt, Phoenix       | ❌                | ❌                 |
+| Mobile Ryzen 9 7000 Phoenix (like HS)           | ✅                | ❌                 |
+| Mobile 7000ES (Engeneering Sample) Phoenix      | ✅                | ✅                 |
+| Mobile 7000HX, HX3D Dragon Range                | ✅                | ✅                 |
+| Desktop 7000 Raphael                            | ✅                | ❌                 |
+| Desktop 7000X Raphael, NON-X3D!                 | ✅                | ✅                 |
+| Desktop 7000X3D                                 | ✅                | ❌                 |
+| Mobile 8000 Phoenix, Hawk Point                 | ❌                | ❌                 |
+| Mobile Ryzen 9 8000 Hawk Point (like HS)        | ✅                | ❌                 |
+| Mobile 8000ES (Engeneering Sample) Hawk Point   | ✅                | ✅                 |
+| Mobile 8000HX Phoenix, Hawk Point               | ✅                | ✅                 |
+| Desktop 8000 Phoenix                            | ✅                | ✅                 |
+| Desktop 9000 Granite Ridge                      | ✅                | ❌                 |
+| Desktop 9000G Gorgon Point                      | ✅                | ✅                 |
+| Desktop 9000X, 9000X3D Granite Ridge            | ✅                | ✅                 |
+| Mobile 100 Rembrandt                            | ❌                | ❌                 |
+| Mobile 200 Hawk Point                           | ❌                | ❌                 |
+| Mobile Ryzen 9 200 Hawk Point                   | ✅                | ❌                 |
+| Mobile AI 300 Krackan Point                     | ❌                | ❌                 |
+| Mobile AI 9 300 Strix Point                     | ✅                | ❌                 |
+| Mobile AI 9 HX 300 Strix Point                  | ✅                | ✅                 |
+| Mobile AI Max 300 Strix Halo                    | ✅                | ✅                 |
+| Mobile 400 Gorgon Point                         | ❌                | ❌                 |
+| Mobile AI 400 Gorgon Point                      | ❌                | ❌                 |
+| Mobile AI 9 400 Gorgon Point                    | ✅                | ❌                 |
+| Mobile AI 9 HX 400 Gorgon Point                 | ✅                | ✅                 |
+| Mobile AI Max 400 Gorgon Halo                   | ✅                | ✅                 |
+| Mobile 500 Medusa Point                         | ❌                | ❌                 |
+| Mobile AI 500 Medusa Point                      | ❌                | ❌                 |
+| Mobile AI 9 HX 500 Medusa Point                 | ✅                | ❌                 |
+| Mobile AI 9 HX 500 Medusa Point                 | ✅                | ✅                 |
+| Mobile AI Max 500 Medusa Halo                   | ✅                | ✅                 |
 
-For Example: if the Manufacture decide to limit your device to VRM Current of 60A or SLOW Limit of 35W the following things will happen:
-- All adjustments return success, even if value did not get set
-- only values below the limit get applied
-- values above the value range like 70A and 40W get changed to 60.001 mA and 35.001 mW
+On most systems undervolting feature is unavailable not by Saku Overclock reasons, but by **AMD restrictions**. We'll have a workaround for it in future. Please double check your CPU with this table to determine available features. 
 
-Luicenne don't have this new feature because it is Zen2. For example, HP does ship Luicenne and Cezanne in the same product line but only the Cezanne APUs do have this new value range cap.
-
-We are not sure which parameters can capped by the new limit. So far, we did see this feature in action for these parameters:
-- Actual Power Limit (Real, FAST) (30W HP Probook 455 G8 with 5600U)
-- Average Power Limit (AVG, SLOW) (25W HP Probook 455 G8 with 5600U)
-- VRM Max TDC (60A Lenovo Legion 7 with 5900HX)
-
-We have found at least one workaround. A clever combination of Limit and Time change commands in the correct order with the correct delay can reset the STAPM time. Resetting the timer allows to never reach the STAPM limit. It does only help if you have a Zen3 device with disabled SSTv2 (STAPM will be used in this case) and if your vendor did limit the range of allowed value to an insufficient maximum.
-1. Reduce STAPM limit by 5W
-1. set STAPM duration to 0
-1. wait 10ms until the 0 did clear the calculated power usage history
-1. set STAPM duration back to max time
-1. set STAPM limit back to max
-
-The whole process takes around 15-25ms. If you set the STAPM duration to max possible value (usually 500) you improve the trick because you need to reset the usage less often. 
-
-There is an untested adjustment which may makes this workaround unnecessary. But you cannot automate it, and it takes some time to set it up. It is the way of changing the limits, but we don't know if this does help.
-- https://github.com/sibradzic/stapmlifier 
-- or if you want to do it on Windows: https://www.reddit.com/r/Amd/comments/gzd96u/for_anyone_having_problems_getting_ryzen/
-
-If you want to try it out, let us know if this does help to extend this documentation.
-
-### PSI0 values
-- commands are accepted
-- value does change, default limit is 0 and the psi0 usage does always report 0
-
-### Picasso Min-max VCE (VCN) Clock
-- Picasso CPUs line doesn't support custom frequency for Video Core Next Unit
-
-Small Annotation
->Have you ever heard of Quick Sync Video or NVENC? Maybe CUDA sounds familiar. All of the three are hardware acceleration technologies developed by Intel and Nvidia, respectively. AMD also has its own unique hardware accelerated video encoding/decoding technique. That was VCE, now evolved into VCN. In this text, you will know what VCE/VCN is, and what AMD GPUs/APUs support VCE. Generally speaking, VCE is a kind of hardware accelerated video encoding mode in AMD. Surely there is hardware accelerated video decoder as well - UVD (Unified Video Decoder). AMD integrates a Multimedia Accelerator in its GPUs and APUs, inside which ASIC[1] - VCE implements H.264 / MPEG-4 AVC video encoding only. VCE is the abbreviateion of Video Coding Engine. There are some other full names: Video Coding Engine, Video Compression Engine or Video Codec Engine. VCE is also known as AMF - Advanced Media Framework.
-
-### Raven Min-max iGPU Clock
-- command is accepted
-- no value change can be found or measured on 2500U
-- on some devices it will work if you avoid using frequencies multiple of 10. Play around with values like 917, and it may work.
-- on some devices **UNKNOWN_CMD** and no way to interact with it
-
-### STTv2 Dependencies Renoir / Lucienne / Cezanne
-
-#### What is that STTv2?
-
-![STTv2](https://github.com/user-attachments/assets/1a249d8c-8e2a-43ef-a438-e3ba4504b9e1)
-
-> Image source: https://www.anandtech.com/show/15624/amd-details-renoir-the-ryzen-mobile-4000-series-7nm-apu-uncovered/4
-
-STTv2 is a new algorithm for **AMD SmartShift** and System Temperature Tracking, which locking the STAPM and use whole all Laptop TDP level (CPU + dGPU) as Power Limit for power efficiency.
-
-#### Sustained Power Limit (STAPM)
-Only usable if STTv2 is disabled, if STTv2 is enabled:
-- command is accepted
-- value does change, but gets directly overwritten by STTv2 (Actual Power Limit (Real, FAST) or Laptop Power Limit parameters)
-
-#### stapm-time
-Only usable if STTv2 is disabled, if STTv2 is enabled:
-- command is accepted
-- no value change
-
-#### dgpu-skin-temp apu-skin-temp skin-temp-limit
-Only usable if STTv2 is enabled, If STTv2 is disabled:
-- command is accepted
-- limit does change, but has no effect because usage value is not reported
-
-### Renoir apu-slow-limit
-- command is accepted
-- value does change, but we cannot see any difference on PRO 4750U
-
-  *if there is no limit from 'apu-skin-temp' and stapm/fast/slow/skin power setting, it will take effect.
-
-  tested on Lenovo XiaoXin Pro 13ARE 2020 4800U (BIOS:F0CN30WW)
-
-
-
-# Processors of contributors
-The following processors was used to create the support matrix
-## [Raven Ridge](https://en.wikichip.org/wiki/amd/cores/raven_ridge) (Zen)
-- R3 2200U
-- R3 2300U
-- R5 2500U
-- R7 2700U
-- Ryzen Embedded V1000
-- 2400G
-## [Picasso](https://en.wikichip.org/wiki/amd/cores/picasso) (Zen+)
-## [Dali](https://en.wikichip.org/wiki/amd/cores/dali) (Zen)
-## [Renoir](https://en.wikichip.org/wiki/amd/cores/renoir) (Zen 2)
-- PRO 4750U
-- R7 4800U
-## [Lucienne](https://en.wikichip.org/wiki/amd/cores/lucienne) (Zen 2)
-- 5500U
-## Van Gogh (Zen 2)
-- Aerith (Steam Deck)
-## [Cezanne](https://en.wikichip.org/wiki/amd/cores/cezanne) (Zen 3)
-- 5800HS
-- 5600U
-## Rembrandt (Zen 3+)
-- 6800U
-## Phoenix
- - Z1 and Z1 Extreme
-
-# Laptop/Motherboards
-- HP db-series
-- ThinkPad A485
-- ThinkPad E485/E585
-- ThinkPad T14s
-- Lenovo Yoga14s ARE 2020 (Chinese Edition)
-- Lenovo XiaoXin Pro 13ARE 2020 4800U (BIOS:F0CN30WW)
-- Lenovo Legion Go
-- ASUS ROG Flow X13
-- ASUS Vivobook X505ZA
-- ASUS ROG Ally
-- Steam Deck
+## About Overclocking
+Overclocking can be available on HX or X Ryzen systems. On systems without 'X' character in naming you can adjust frequency only in chip specific range, below **chip maximum frequency**
