@@ -21,12 +21,12 @@ Disable parameter which not found - it's locked on your platform and no way to u
 image::https://github.com/user-attachments/assets/0a6de56a-5621-45b7-99dd-bc88e16bee16[Command not found error]
 
 ## Error message "Command is blocked by a condition. Execute the condition and try again"
-It's hardly locked command by SMU or BIOS or something else. However, in most cases it is possible to unlock such commands, but this requires some actions, for example, activating OC1 mode in the OC Mode parameter of your BIOS. You can also try several times, EACH TIME AFTER A SECOND OR MORE, to reapply the parameters _UNSAFE_. If parameter is CMD_REJECTED_PREREQ - maybe you don't need in it?
+It's hardly locked command by SMU. However, in most cases it is impossible to unlock such commands. You can also try applying several times. If error was caused after enabled undervolting or fixed cpu frequency check compatibility on https://github.com/Erruar/Saku-Overclock/wiki/Supported%E2%80%90Models[this page]
 
 image::https://github.com/user-attachments/assets/66577103-60cd-4480-a61a-85ecd533331a[CMD_REJECTED_PREREQ error]
 
 ## Error message "Processor was unable to execute the command. Try again"
-It's error while applying the command by SMU or BIOS or something else. Reapply settings - should be fixed!
+It's error while applying the command by SMU or BIOS or something else. Reapply settings should be fixed, but sometimes setting is locked and there's no way to unlock it
 
 image::https://github.com/user-attachments/assets/9985eb38-b305-4067-8c32-afc5b3444031[FAILED error]
 
@@ -59,8 +59,6 @@ Go to **Settings page**, set like me:
 
 image::https://github.com/user-attachments/assets/3b55963f-e137-42ee-8283-390cbb9f4e7f[Application Behavior]
 
-_Auto-updates are not required_
-
 Then go to **Overclock page**
 
 Open iGPU and CPU subsystem clocks section
@@ -74,12 +72,6 @@ image::https://github.com/user-attachments/assets/2d335d15-efaf-4264-a3d2-35416b
 Apply parameters
 
 image::https://github.com/user-attachments/assets/f27c16b2-40a9-419c-90f5-f4377d9c511a[Apply parameters]
-
-
-#### **If the processor isn't always at 0.4 GHz**:
-**Solution 1:**
-
-**Do the same thing as it says in the paragraph above**. _in: If the processor is always at 0.4 GHz_
 
 ### How did it actually works?
 **In simple terms:** Such processors have special, preset frequency states created for tests, and we can enter the processor into these states, as a result of which all its cores and subsystems will operate at the same frequency fixed by these states.
@@ -100,12 +92,8 @@ They are only needed to fix the problem, even if it affected some states, let's 
 ### How to disable this fix?
 You can disable this fix simply by set it to **Auto/Disabled** then apply all parameters and then uncheck the checkbox with **Fix 0,4 GHz frequency** and apply again.
 
-### Will it works for other CPUs, non Raven, Dali, Picasso?
-Unfortunately, **no**, this will not work for other processors, since **AMD cut it out on other platforms** and it will not be possible to fix 0.4 GHz there.
-
 ## Does it keep the values after restart?
-You can add app in autostart with Windows, set close app to tray when it opening, set autoapply when opening, check for updates and I recommend to enable - **Reapply latest setting every**. Enable it and set to 3-7. This value is enough. And enable **Reapply only safe parameters** **Note:** _ROG Ally have issues with Power limits because this device has own app for tuning Powers, don't enable this option if you are using ROG Ally (any revision)._ 
-
+You can add app in autostart with Windows, set close app to tray when it opening, set autoapply when opening, check for updates and I recommend to enable - **Reapply latest setting every**. Enable it.
 image::https://github.com/user-attachments/assets/3b55963f-e137-42ee-8283-390cbb9f4e7f[Application Behavior]
 
 
@@ -165,35 +153,7 @@ It is not possible to read the real default values. Default values get set durin
 
 It is more easy to just restart your system to apply default values. 
 
-## How to fix the boost delay issue?
-This is a battery only topic. You may have heard about that AMD Notebooks are running slow in the first 10s. That's true for at least Zen+ and Zen2.
-You can use the **Max performance** option in **Preferred mode** (**Advanced CPU parameters** section in **Overclock page**) to load the AC-Power Profile. On most devices this will only change the boost delay.
-
-image::https://github.com/user-attachments/assets/5bc3c22e-03ef-4947-9635-fe30634e4415[Max performance setting]
-
-AMD did introduce it because at the start of any workload CPU doesn't know if you do some heavy number crunching or if it is just refresh of all your communication apps. To avoid unnecessary boosts, the most efficient way is to limit the CPU clock between 1500Mhz and 3000Mhz. AMD choose 2400Mhz for Zen+ and 2500Mhz for Zen2.
-
-## Can I use **Max performance** option while on AC Cable (Power supply)?
-**Max performance** option is basically the AC cable power profile, it would not make sense to set this option for usage while on AC power source. Your Laptop does already set it automatically.
-On all tested laptops, **Energy efficiency** and **Max performance** bits are never set both at the same time during power state change. The behavior lets us believe that **Max performance** and **Energy efficiency** options does counter each other.
-
-## Does **Energy efficiency** option improve battery runtime?
-No, it doesn't because your laptop does set this option automatically each time you unplug the power cord. So technical it does, but you don't need to set it because it gets set **automatically**.
-
-But if you are running on cable, you might want to use it. It is possible to enable this battery tuning mode while connected to AC power source. It does cut your idle power consumption in half. So on things like youtube or other light workloads your system will run cooler, and you are doing something for the environment. The downside is a minor performance reduction in the first 10 seconds of each workload. After 10s of load you are back at peak performance.
-
-## Zen3 limits cannot be raised enough, why is it not working?
-Vendors got a new way to lock the power management on Zen3, but Saku Overclock© supports those CPUs as well!
-
-There is a workaround, you can do a trick to never hit the STAPM Limit by resetting the STAPM usage. The trick works best if you set the maximum STAPM duration. Set the parameter **Time of slow frequency rise** to maximum 1000s and apply or just **disable STAPM** in **SMU Features** section.
-
-image::https://github.com/user-attachments/assets/a60574ca-97cb-4b0c-8805-50a36799beea[STAPM fix on Zen3]
-
-_Some Zen3 devices have a locked STAPM limit, **disable STAPM** in **SMU Features** section_
-
-image::https://github.com/user-attachments/assets/0edd5881-a26d-4711-b602-7360e35d8634[Disable STAPM]
-
-## Help with development
+## Donations
 If you want to help me with developing app faster https://www.donationalerts.com/r/RubyTrack[Donation Alerts] _minimum donation 0.15$ and I'll so happy! It's easy, just click donate!_ 
 
 ## Contributing
