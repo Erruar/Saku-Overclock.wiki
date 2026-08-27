@@ -10,6 +10,9 @@ Basically almost all Ryzen CPUs like Ryzen 7 7435HS and last A-Series 8000 and 9
 
 Saku Overclock was designed to work with **mobile** processors but it will also work on **desktop** with less effect. To get more features on **desktop** use your BIOS or Ryzen Master. If both do not work for you, have a look on https://github.com/irusanov/ZenStates[ZenStates] or https://github.com/irusanov/ZenStates-Linux[ZenStates-Linux] they are focused on Desktop support.
 
+## Undervolting Support?
+You can check undervolting support on https://github.com/Erruar/Saku-Overclock/wiki/Supported%E2%80%90Models[this page]. 
+
 # Error Handling
 
 ## inpoutx64 got blocked by Anti Cheat software
@@ -35,26 +38,11 @@ It's error while something going wrong, so, you can take a screenshot and send i
 
 image::https://github.com/user-attachments/assets/f5ab1c7c-e291-4738-827d-45920c98389e[TraceIt error]
 
-## Undervolting Support?
-You can control the voltage with **Curve Optimizer** options on **Overclocking page**. 
+# Fix 0,4 GHz on Ryzen Mobile 2000-3000th lines questions
 
-image::https://github.com/user-attachments/assets/4480ab18-382a-49c8-9e6c-305e19ac36fd[Curve Optimizer Sections]
+## Explanation: How to apply 0,4 GHz Ryzen Mobile fix
 
-Note:
-
-• All cores curve optimizer settings: Allows users to adjust voltage/frequency curve of the CPU or iGPU with custom coefficient from user, even with system starts (if my app in autostart). Those settings gave you maximum control of your CPU voltage.
-
-• Per core curve optimizer settings: Allows users to adjust voltage/frequency curve of each CPU core with custom coefficient from user, even with system starts (if my app in autostart). Those settings gave you maximum control of your CPU voltage. This setting is above than "All cores curve optimizer" and "iGPU curve optimizer" settings. You have 3 different modes: Disabled - this section and all those settings are disabled (same if checkbox near this mode selector is unchecked), Saku Laptops - method for almost all Ryzen Laptops, Saku Desktop - method for almost all Ryzen Desktop CPUs *not all Desktop CPUs my app supports, Irusanov method - method for almost all CPUs most universal if others are not work properly. After changing those settings please **CHECK** stability and voltages! There are safe limits but also check! 
-
-• Only for safe purposes: My app **isn't reapplying iGPU curve and Irusanov method** for **Per core curve optimizer settings**
-
-• 100% Voltage changing?: Of course we cannot create 100% voltage changing algorhytm for any laptops, but this method should work.
-
-## Fix 0,4 GHz on Ryzen Mobile 2000-3000th lines questions
-
-### Explanation: How to apply 0,4 GHz Ryzen Mobile fix
-
-#### **If the processor is always at 0.4 GHz**:
+## **If the processor is always at 0.4 GHz**:
 Go to **Settings page**, set like me:
 
 image::https://github.com/user-attachments/assets/3b55963f-e137-42ee-8283-390cbb9f4e7f[Application Behavior]
@@ -73,25 +61,26 @@ Apply parameters
 
 image::https://github.com/user-attachments/assets/f27c16b2-40a9-419c-90f5-f4377d9c511a[Apply parameters]
 
-### How did it actually works?
+## How did it actually works?
 **In simple terms:** Such processors have special, preset frequency states created for tests, and we can enter the processor into these states, as a result of which all its cores and subsystems will operate at the same frequency fixed by these states.
 
 **Expert**: We force the processor to switch to AcBtc, which is described in AcBtc.h in AGESA, the processor uses RAMStates and cannot work in any other way, its frequencies and subsystems are fixed at preset frequencies described in AcBtc states, and in no other way it will work, no matter what conditions, until until the processor exits the AcBtc state. If you're not an expert, there's no point Googling it.
 
 Since this is a test condition debug, it starts to work adequately, ignoring all other factors
 
-### Can I change the frequency of these states?
+## Can I change the frequency of these states?
 Unfortunately, **no**, these frequencies are declared in AcBtc.h and there is no way to get more than 2400 MHz.
 
-### Can I apply this fix to one core or several but not all cores?
+## Can I apply this fix to one core or several but not all cores?
 Against, **no**, these frequencies are declared in AcBtc.h and there is no way to set these freq states to one core or several but not all cores, only whole all CPU and subsystems.
 
-### Why are there so many states?
+## Why are there so many states?
 They are only needed to fix the problem, even if it affected some states, let's say the maximum performance is no longer working and the processor is still at 0.4 GHz and behaves like a corpse - you can try the next state.
 
-### How to disable this fix?
+## How to disable this fix?
 You can disable this fix simply by set it to **Auto/Disabled** then apply all parameters and then uncheck the checkbox with **Fix 0,4 GHz frequency** and apply again.
 
+# Setting applying questions
 ## Does it keep the values after restart?
 You can add app in autostart with Windows, set close app to tray when it opening, set autoapply when opening, check for updates and I recommend to enable - **Reapply latest setting every**. Enable it.
 image::https://github.com/user-attachments/assets/3b55963f-e137-42ee-8283-390cbb9f4e7f[Application Behavior]
@@ -122,7 +111,6 @@ Go to **Information page** from time to time to check if your limits are still i
 
 image::https://github.com/user-attachments/assets/a7a7524c-3bd4-4d91-ac01-2e5d493a9be7[Information page]
 
-
 ## Temperature or Power limit does not work
 The different Problems may arise:
 
@@ -152,6 +140,8 @@ No because we don't know if something did already change the limits.
 It is not possible to read the real default values. Default values get set during boot process via BIOS. But anything can overwrite these values like for example when you change to battery power some values already get overwritten.
 
 It is more easy to just restart your system to apply default values. 
+
+# Contributing & Legal information
 
 ## Donations
 If you want to help me with developing app faster https://www.donationalerts.com/r/RubyTrack[Donation Alerts] _minimum donation 0.15$ and I'll so happy! It's easy, just click donate!_ 
